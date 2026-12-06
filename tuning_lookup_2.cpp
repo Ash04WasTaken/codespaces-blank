@@ -39,22 +39,22 @@ int main(){
     dropCTuning.stringHighE = "D";
 
     tuning dropBTuning;
-    dropCTuning.tuningName = "dropB";
-    dropCTuning.stringLowE = "B";
-    dropCTuning.stringA = "F#";
-    dropCTuning.stringD = "B";
-    dropCTuning.stringG = "E";
-    dropCTuning.stringB = "G#";
-    dropCTuning.stringHighE = "C#";
+    dropBTuning.tuningName = "dropB";
+    dropBTuning.stringLowE = "B";
+    dropBTuning.stringA = "F#";
+    dropBTuning.stringD = "B";
+    dropBTuning.stringG = "E";
+    dropBTuning.stringB = "G#";
+    dropBTuning.stringHighE = "C#";
 
     tuning dropATuning;
-    dropCTuning.tuningName = "dropA";
-    dropCTuning.stringLowE = "A";
-    dropCTuning.stringA = "E";
-    dropCTuning.stringD = "A";
-    dropCTuning.stringG = "D";
-    dropCTuning.stringB = "F#";
-    dropCTuning.stringHighE = "E";
+    dropATuning.tuningName = "dropA";
+    dropATuning.stringLowE = "A";
+    dropATuning.stringA = "E";
+    dropATuning.stringD = "A";
+    dropATuning.stringG = "D";
+    dropATuning.stringB = "F#";
+    dropATuning.stringHighE = "E";
 
 
 
