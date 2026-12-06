@@ -2,7 +2,18 @@
 #include <iostream>
 #include <string>
 
-void printTunings(tuningNamePH);
+struct tuning
+{
+    std::string tuningName;
+    std::string stringLowE;
+    std::string stringA;
+    std::string stringD;
+    std::string stringG;
+    std::string stringB;
+    std::string stringHighE;
+};
+
+void printTunings(tuning tuningNamePH)
 {
     std::cout << "You need to tune to:" << std::endl;
     std::cout << "E string -> " << tuningNamePH.stringLowE << std::endl;
@@ -16,16 +27,7 @@ void printTunings(tuningNamePH);
 int main(){
     bool endProgram = false;
     std::string currentTuning;
-    struct tuning
-    {
-        std::string tuningName;
-        std::string stringLowE;
-        std::string stringA;
-        std::string stringD;
-        std::string stringG;
-        std::string stringB;
-        std::string stringHighE;
-    };
+
 
     tuning dropCTuning;
     dropCTuning.tuningName = "dropC";
@@ -56,7 +58,7 @@ int main(){
 
 
 
-    while(endProgram = false){
+    while(!endProgram){
 
         std::cout << "What tuning would you like to find?";
         std::cin >> currentTuning;
@@ -67,15 +69,14 @@ int main(){
         }
         else if (currentTuning == "dropA" or currentTuning == "dropa")
         {
-
+            printTunings(dropATuning);
         }
         else if (currentTuning == "dropB" or currentTuning == "dropb")
         {
-
+            printTunings(dropBTuning);
         }
         else if (currentTuning == dropCTuning.tuningName or currentTuning == "dropc"){
-            const tuning& tuningNamePH = "dropCTuning";
-            printTunings(tuningNamePH);
+            printTunings(dropCTuning);
         }
     }
 
