@@ -1,0 +1,42 @@
+//chord lookup table creation 1
+#include <iostream>
+#include <string>
+#include<vector>
+
+
+
+int main(){
+    struct Tuning
+    {
+        std::string tuningName;
+        std::string notes[6]; //lowest string first
+    };
+
+    Tuning* findTuning(std::vector<Tuning>& tunings, const std::string& tuningName)
+    {
+        for (Tuning& tuning : tunings)
+        {
+            if(tuning.tuningName == tuningName)
+            {
+                return &tuning;
+            }
+
+        }
+        return nullptr;
+    }
+    Tuning standardTuning{"standardTuning",{"E", "A", "D", "G", "B", "E"}};
+
+    Tuning dropCTuning{"dropCTuning",{"C", "G", "C", "F", "A", "D"}};
+
+    Tuning dropBTuning{"dropBTuning",{"B", "F#", "B", "E", "G#", "C#"}};
+
+    std::vector<Tuning> tunings;
+
+    tunings.push_back(standardTuning);
+    tunings.push_back(dropCTuning);
+    tunings.push_back(dropBTuning);
+
+
+    return 0;
+
+}
