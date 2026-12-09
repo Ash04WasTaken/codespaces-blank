@@ -22,6 +22,20 @@ Tuning *findTuning(std::vector<Tuning> &tunings, const std::string &tuningName)
     return nullptr; //returns nullptr if no tuning is found
 }
 
+Tuning *renameTuning(std::vector<Tuning> &tunings, const std::string &oldName, const std::string &newName)
+{
+
+    for(Tuning &tuning : tunings)
+    {
+        if(tuning.tuningName == oldName)
+        {
+            tuning.tuningName = newName;
+            return &tuning;
+        }
+    }
+    return nullptr;
+}
+
 int main()
 {
 
@@ -37,15 +51,53 @@ int main()
     tunings.push_back(dropCTuning);
     tunings.push_back(dropBTuning);
 
-    std::cout << "What tuning would you like to find? ";
-    std::string tuningNameToFind;
-    std::cin >> tuningNameToFind;
-
-    Tuning *foundTuning = findTuning(tunings, tuningNameToFind);
-
-    for (int i = 0; i < 6; i++)
+    bool endProgram = false;
+    while (!endProgram)
     {
-        std::cout << foundTuning->notes[i] << std::endl;
+        std::cout << "What tuning would you like to find? Enter 'rename tuning' to rename a tuning , or enter 'exit' to quit the program." << std::endl;
+        std::string userInput;
+        std::getline(std::cin, userInput);
+
+        if (userInput == "exit")
+        {
+            return 0;
+        }
+        else if (userInput == "rename tuning")
+        {
+            std::cout << "Enter the name of the tuning you want to rename: ";
+            std::string oldName;
+            std::getline(std::cin, oldName);
+            std::cout << "Enter the new name: ";
+            std::string newName;
+            std::getline(std::cin, newName);
+            Tuning *renamedTuning = renameTuning(tunings, oldName, newName);
+            if (renamedTuning == nullptr)
+            {
+                std::cout << "Tuning not found." << std::endl;
+            }
+            else if (renamedTuning != nullptr)
+            {
+                std::cout << "Tuning renamed to: " << renamedTuning->tuningName << std::endl;
+            }
+        }
+        else
+        {
+            Tuning *foundTuning = findTuning(tunings, userInput);
+
+            if (foundTuning == nullptr)
+            {
+                std::cout << "Tuning not found." << std::endl;
+            }
+            else if (foundTuning != nullptr)
+            {
+                for (int i = 0; i < 6; i++)
+                {
+                    std::cout << foundTuning->notes[i] << std::endl;
+                }
+            }
+        }
+
+
     }
     return 0;
 }
